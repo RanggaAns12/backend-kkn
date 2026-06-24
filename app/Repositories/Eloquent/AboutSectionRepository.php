@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Repositories\Eloquent;
+
+use App\Models\AboutSection;
+use App\Repositories\Contracts\AboutSectionRepositoryInterface;
+use Illuminate\Support\Facades\Cache;
+
+class AboutSectionRepository implements AboutSectionRepositoryInterface
+{
+    private const CACHE_KEY = 'global_about';
+
+    public function getAbout(): ?AboutSection
+    {
+        return Cache::rememberForever(self::CACHE_KEY, function () {
+            return AboutSection::first();
+        });
+    }
+
+    public function updateOrCreate(array $data): AboutSection
+    {
+        $id = AboutSection::query()->value('id') ?? 1;
+
+        $about = AboutSection::updateOrCreate(
+            ['id' => $id],
+            $data
+        );
+
+        Cache::forget(self::CACHE_KEY);
+
+        return $about;
+    }
+}
