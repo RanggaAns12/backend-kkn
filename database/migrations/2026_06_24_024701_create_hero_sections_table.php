@@ -14,10 +14,10 @@ return new class extends Migration
             $table->string('sub_headline')->nullable();
             $table->string('image_path')->nullable();
             $table->boolean('is_active')->default(true)->index(); // Status aktif/tidak dengan Indexing
-            
+
             // Relasi ke tabel users
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
-            
+
             $table->timestamps();
             $table->softDeletes();
         });

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePublicMessageRequest;
-use Illuminate\Http\JsonResponse;
 use App\Repositories\Contracts\ContactMessageRepositoryInterface;
+use Illuminate\Http\JsonResponse;
 
 class PublicMessageController extends Controller
 {
@@ -23,7 +23,7 @@ class PublicMessageController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Pesan Anda berhasil dikirim. Tim kami akan segera menghubungi Anda kembali.'
+            'message' => 'Pesan Anda berhasil dikirim. Tim kami akan segera menghubungi Anda kembali.',
         ], 201);
     }
 }

@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\API\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Http\JsonResponse;
 use App\Repositories\Contracts\ContactMessageRepositoryInterface;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ContactMessageController extends Controller
 {
@@ -23,7 +23,7 @@ class ContactMessageController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $messages
+            'data' => $messages,
         ]);
     }
 
@@ -34,18 +34,18 @@ class ContactMessageController extends Controller
     {
         $message = $this->messageRepo->findById($id);
 
-        if (!$message) {
+        if (! $message) {
             return response()->json(['success' => false, 'message' => 'Pesan tidak ditemukan.'], 404);
         }
 
         // Jika pesan belum dibaca, langsung tandai sebagai sudah dibaca
-        if (!$message->is_read) {
+        if (! $message->is_read) {
             $this->messageRepo->markAsRead($id);
         }
 
         return response()->json([
             'success' => true,
-            'data' => $message
+            'data' => $message,
         ]);
     }
 
@@ -56,13 +56,13 @@ class ContactMessageController extends Controller
     {
         $deleted = $this->messageRepo->delete($id);
 
-        if (!$deleted) {
+        if (! $deleted) {
             return response()->json(['success' => false, 'message' => 'Gagal menghapus pesan.'], 400);
         }
 
         return response()->json([
             'success' => true,
-            'message' => 'Pesan berhasil dihapus.'
+            'message' => 'Pesan berhasil dihapus.',
         ]);
     }
 
@@ -74,8 +74,8 @@ class ContactMessageController extends Controller
         return response()->json([
             'success' => true,
             'data' => [
-                'unread_count' => $this->messageRepo->getUnreadCount()
-            ]
+                'unread_count' => $this->messageRepo->getUnreadCount(),
+            ],
         ]);
     }
 }

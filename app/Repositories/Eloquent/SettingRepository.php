@@ -24,7 +24,7 @@ class SettingRepository implements SettingRepositoryInterface
         $id = Setting::query()->value('id') ?? 1;
 
         // 2. Atomicity & Race Condition Prevention
-        // Menggunakan updateOrCreate bawaan Eloquent yang aman dari race condition 
+        // Menggunakan updateOrCreate bawaan Eloquent yang aman dari race condition
         // berkat constraint Unique ID database.
         $setting = Setting::updateOrCreate(
             ['id' => $id],

@@ -32,32 +32,35 @@ class HeroSectionRepository implements HeroSectionRepositoryInterface
     {
         $hero = HeroSection::create($data);
         Cache::forget(self::CACHE_KEY_ACTIVE);
+
         return $hero;
     }
 
     public function update(int $id, array $data): bool
     {
         $hero = $this->findById($id);
-        
-        if (!$hero) {
+
+        if (! $hero) {
             return false;
         }
 
         $updated = $hero->update($data);
         Cache::forget(self::CACHE_KEY_ACTIVE);
+
         return $updated;
     }
 
     public function delete(int $id): bool
     {
         $hero = $this->findById($id);
-        
-        if (!$hero) {
+
+        if (! $hero) {
             return false;
         }
 
         $deleted = $hero->delete();
         Cache::forget(self::CACHE_KEY_ACTIVE);
+
         return $deleted;
     }
 }

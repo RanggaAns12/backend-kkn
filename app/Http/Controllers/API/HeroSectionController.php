@@ -26,10 +26,10 @@ class HeroSectionController extends Controller
             }
 
             $file = $request->file('video_path');
-            
+
             // Generate nama file acak yang SANGAT UNIK & AMAN (mencegah bentrokan dan serangan path traversal)
-            $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
-            
+            $filename = Str::uuid().'.'.$file->getClientOriginalExtension();
+
             // Simpan ke disk (local public atau s3)
             $path = $file->storeAs('hero-videos', $filename, 'public');
             $validated['video_path'] = $path;
@@ -41,7 +41,7 @@ class HeroSectionController extends Controller
                 Storage::disk('public')->delete($heroSection->image_path);
             }
             $file = $request->file('image_path');
-            $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+            $filename = Str::uuid().'.'.$file->getClientOriginalExtension();
             $path = $file->storeAs('hero-images', $filename, 'public');
             $validated['image_path'] = $path;
         }
@@ -64,7 +64,7 @@ class HeroSectionController extends Controller
                 'image_url' => $hero->image_path ? Storage::url($hero->image_path) : null,
                 'video_url' => $hero->video_path ? Storage::url($hero->video_path) : null,
                 'is_active' => $hero->is_active,
-            ]
+            ],
         ], 200);
     }
 }

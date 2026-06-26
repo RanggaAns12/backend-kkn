@@ -3,48 +3,59 @@
 namespace App\Http\Controllers\API\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreAboutSectionRequest;
+use App\Http\Requests\UpdateAboutSectionRequest;
+use App\Services\AboutSectionService;
 use Illuminate\Http\JsonResponse;
-use App\Repositories\Contracts\AboutSectionRepositoryInterface;
+use Illuminate\Http\Request;
 
 class AboutSectionController extends Controller
 {
-    public function __construct(
-        private AboutSectionRepositoryInterface $aboutRepo
-    ) {}
+    public function __construct(protected AboutSectionService $service) {}
 
-    /**
-     * Menampilkan data Tentang Kami ke Admin Panel.
-     */
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
+        $perPage = $request->query('per_page', 10);
         return response()->json([
             'success' => true,
-            'data' => $this->aboutRepo->getAbout()
+            'data' => $this->service->getAll($perPage),
         ]);
     }
 
-    /**
-     * Menyimpan atau memperbarui data Tentang Kami.
-     */
-    public function store(Request $request): JsonResponse
+    public function store(StoreAboutSectionRequest $request): JsonResponse
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'short_description' => ['required', 'string'],
-            'detailed_description' => ['required', 'string'],
-            'image_path' => ['nullable', 'string'],
-        ]);
-
-        // Sisipkan ID Admin yang terakhir mengubah data
-        $validated['updated_by'] = $request->user()->id;
-
-        $about = $this->aboutRepo->updateOrCreate($validated);
-
+        $item = $this->service->create($request->validated());
         return response()->json([
             'success' => true,
-            'message' => 'Data Tentang Kami berhasil disimpan.',
-            'data' => $about
-        ]);
+            'message' => 'Data berhasil ditambahkan.',
+            'data' => $item,
+        ], 201);
+    }
+
+    public function show(int $id): JsonResponse
+    {
+        $item = $this->service->getById($id);
+        if (! $item) {
+            return response()->json(['success' => false, 'message' => 'Data tidak ditemukan.'], 404);
+        }
+        return response()->json(['success' => true, 'data' => $item]);
+    }
+
+    public function update(UpdateAboutSectionRequest $request, int $id): JsonResponse
+    {
+        $item = $this->service->update($id, $request->validated());
+        if (! $item) {
+            return response()->json(['success' => false, 'message' => 'Gagal memperbarui.'], 400);
+        }
+        return response()->json(['success' => true, 'message' => 'Berhasil diperbarui.']);
+    }
+
+    public function destroy(int $id): JsonResponse
+    {
+        $deleted = $this->service->delete($id);
+        if (! $deleted) {
+            return response()->json(['success' => false, 'message' => 'Gagal menghapus.'], 400);
+        }
+        return response()->json(['success' => true, 'message' => 'Berhasil dihapus.']);
     }
 }

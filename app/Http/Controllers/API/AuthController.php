@@ -51,7 +51,7 @@ class AuthController extends Controller
         // Dummy hash (Bcrypt) untuk mitigasi Timing Attack jika user tidak ditemukan
         $dummyHash = '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi';
 
-        // Pengecekan hash harus selalu dieksekusi agar tidak terjadi short-circuit 
+        // Pengecekan hash harus selalu dieksekusi agar tidak terjadi short-circuit
         // yang membocorkan waktu respons (mencegah enumerasi username).
         $isPasswordValid = Hash::check($request->validated('password'), $user ? $user->password : $dummyHash);
 

@@ -5,9 +5,9 @@ namespace App\Http\Controllers\API\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreServiceRequest;
 use App\Http\Requests\UpdateServiceRequest;
-use Illuminate\Http\Request;
-use Illuminate\Http\JsonResponse;
 use App\Repositories\Contracts\ServiceRepositoryInterface;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
@@ -22,7 +22,7 @@ class ServiceController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $services
+            'data' => $services,
         ]);
     }
 
@@ -37,7 +37,7 @@ class ServiceController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Layanan baru berhasil ditambahkan.',
-            'data' => $service
+            'data' => $service,
         ], 201);
     }
 
@@ -45,13 +45,13 @@ class ServiceController extends Controller
     {
         $service = $this->serviceRepo->findById($id);
 
-        if (!$service) {
+        if (! $service) {
             return response()->json(['success' => false, 'message' => 'Layanan tidak ditemukan.'], 404);
         }
 
         return response()->json([
             'success' => true,
-            'data' => $service
+            'data' => $service,
         ]);
     }
 
@@ -59,13 +59,13 @@ class ServiceController extends Controller
     {
         $updated = $this->serviceRepo->update($id, $request->validated());
 
-        if (!$updated) {
+        if (! $updated) {
             return response()->json(['success' => false, 'message' => 'Gagal memperbarui atau Layanan tidak ditemukan.'], 400);
         }
 
         return response()->json([
             'success' => true,
-            'message' => 'Layanan berhasil diperbarui.'
+            'message' => 'Layanan berhasil diperbarui.',
         ]);
     }
 
@@ -75,13 +75,13 @@ class ServiceController extends Controller
         // contoh: $this->authorize('delete', $service);
         $deleted = $this->serviceRepo->delete($id);
 
-        if (!$deleted) {
+        if (! $deleted) {
             return response()->json(['success' => false, 'message' => 'Gagal menghapus atau Layanan tidak ditemukan.'], 400);
         }
 
         return response()->json([
             'success' => true,
-            'message' => 'Layanan berhasil dihapus.'
+            'message' => 'Layanan berhasil dihapus.',
         ]);
     }
 }

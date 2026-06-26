@@ -12,7 +12,7 @@ class ThemeServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         // 1. Mocking Config: Pastikan test selalu berjalan dengan parameter ini
         //    Terlepas dari apa isi .env di server lokal / production
         Config::set('theme.start_time', '08:00:00');
@@ -25,7 +25,7 @@ class ThemeServiceTest extends TestCase
         // 2. Time Mocking: Bekukan waktu seolah-olah sekarang jam 10 pagi
         Carbon::setTestNow(Carbon::createFromTime(10, 0, 0, 'Asia/Jakarta'));
 
-        $service = new ThemeService();
+        $service = new ThemeService;
         $theme = $service->getCurrentTheme();
 
         // 3. Assertion: Harusnya mengembalikan 'fabrikasi'
@@ -37,7 +37,7 @@ class ThemeServiceTest extends TestCase
         // 2. Time Mocking: Bekukan waktu seolah-olah sekarang jam 8 malam (20:00)
         Carbon::setTestNow(Carbon::createFromTime(20, 0, 0, 'Asia/Jakarta'));
 
-        $service = new ThemeService();
+        $service = new ThemeService;
         $theme = $service->getCurrentTheme();
 
         // 3. Assertion: Harusnya mengembalikan 'renovasi'
@@ -48,7 +48,7 @@ class ThemeServiceTest extends TestCase
     {
         // 4. Reset Mocking Waktu agar test lain tidak terpengaruh (Clean State)
         Carbon::setTestNow();
-        
+
         parent::tearDown();
     }
 }

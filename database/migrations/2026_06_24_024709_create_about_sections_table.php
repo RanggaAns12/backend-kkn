@@ -14,10 +14,10 @@ return new class extends Migration
             $table->text('short_description'); // Untuk cuplikan di Beranda
             $table->longText('detailed_description'); // Penjelasan detail di halaman Tentang Kami
             $table->string('image_path')->nullable();
-            
+
             // Relasi ke tabel users
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
-            
+
             $table->timestamps();
             $table->softDeletes();
         });

@@ -13,10 +13,10 @@ return new class extends Migration
             $table->string('website_name');
             $table->string('logo_path')->nullable(); // Path gambar logo
             $table->text('footer_text')->nullable(); // Teks hak cipta / footer
-            
+
             // Relasi: Melacak Admin yang terakhir mengubah
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
-            
+
             $table->timestamps();
             $table->softDeletes();
         });

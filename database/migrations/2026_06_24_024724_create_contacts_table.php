@@ -15,10 +15,10 @@ return new class extends Migration
             $table->string('phone_number');
             $table->text('address');
             $table->text('google_maps_link')->nullable(); // Untuk disematkan (embed) di frontend
-            
+
             // Relasi ke tabel users
             $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
-            
+
             $table->timestamps();
             $table->softDeletes();
         });

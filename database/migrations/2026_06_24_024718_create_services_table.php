@@ -16,10 +16,10 @@ return new class extends Migration
             $table->longText('detailed_description'); // Untuk halaman detail layanan
             $table->string('icon_or_image_path')->nullable();
             $table->boolean('is_active')->default(true)->index(); // Diambil oleh Nuxt, butuh Index
-            
+
             // Relasi ke tabel users (Siapa admin yang membuat layanan ini)
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
-            
+
             $table->timestamps();
             $table->softDeletes();
         });

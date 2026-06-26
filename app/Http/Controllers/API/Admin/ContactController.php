@@ -3,48 +3,59 @@
 namespace App\Http\Controllers\API\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreContactRequest;
+use App\Http\Requests\UpdateContactRequest;
+use App\Services\ContactService;
 use Illuminate\Http\JsonResponse;
-use App\Repositories\Contracts\ContactRepositoryInterface;
+use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
-    public function __construct(
-        private ContactRepositoryInterface $contactRepo
-    ) {}
+    public function __construct(protected ContactService $service) {}
 
-    /**
-     * Menampilkan data Informasi Kontak ke Admin Panel.
-     */
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
+        $perPage = $request->query('per_page', 10);
         return response()->json([
             'success' => true,
-            'data' => $this->contactRepo->getContact()
+            'data' => $this->service->getAll($perPage),
         ]);
     }
 
-    /**
-     * Menyimpan atau memperbarui data Informasi Kontak.
-     */
-    public function store(Request $request): JsonResponse
+    public function store(StoreContactRequest $request): JsonResponse
     {
-        $validated = $request->validate([
-            'company_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255'],
-            'phone_number' => ['required', 'string', 'max:50'],
-            'address' => ['required', 'string'],
-            'google_maps_link' => ['nullable', 'url'], // Validasi memastikan ini adalah URL yang valid
-        ]);
-
-        $validated['updated_by'] = $request->user()->id;
-
-        $contact = $this->contactRepo->updateOrCreate($validated);
-
+        $item = $this->service->create($request->validated());
         return response()->json([
             'success' => true,
-            'message' => 'Informasi Kontak berhasil disimpan.',
-            'data' => $contact
-        ]);
+            'message' => 'Data berhasil ditambahkan.',
+            'data' => $item,
+        ], 201);
+    }
+
+    public function show(int $id): JsonResponse
+    {
+        $item = $this->service->getById($id);
+        if (! $item) {
+            return response()->json(['success' => false, 'message' => 'Data tidak ditemukan.'], 404);
+        }
+        return response()->json(['success' => true, 'data' => $item]);
+    }
+
+    public function update(UpdateContactRequest $request, int $id): JsonResponse
+    {
+        $item = $this->service->update($id, $request->validated());
+        if (! $item) {
+            return response()->json(['success' => false, 'message' => 'Gagal memperbarui.'], 400);
+        }
+        return response()->json(['success' => true, 'message' => 'Berhasil diperbarui.']);
+    }
+
+    public function destroy(int $id): JsonResponse
+    {
+        $deleted = $this->service->delete($id);
+        if (! $deleted) {
+            return response()->json(['success' => false, 'message' => 'Gagal menghapus.'], 400);
+        }
+        return response()->json(['success' => true, 'message' => 'Berhasil dihapus.']);
     }
 }

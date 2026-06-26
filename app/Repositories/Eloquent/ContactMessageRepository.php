@@ -29,7 +29,7 @@ class ContactMessageRepository implements ContactMessageRepositoryInterface
     {
         $message = $this->findById($id);
 
-        if (!$message) {
+        if (! $message) {
             return false;
         }
 
@@ -40,7 +40,7 @@ class ContactMessageRepository implements ContactMessageRepositoryInterface
     {
         $message = $this->findById($id);
 
-        if (!$message) {
+        if (! $message) {
             return false;
         }
 

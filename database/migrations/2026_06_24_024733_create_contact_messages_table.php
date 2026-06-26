@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('subject')->nullable();
             $table->text('message');
             $table->boolean('is_read')->default(false)->index(); // Penanda apakah pesan sudah dibaca admin
-            
+
             $table->timestamps(); // Otomatis mencatat kapan pengunjung mengirim pesan
             $table->softDeletes(); // Untuk menyimpan log pesan yang dihapus admin
         });

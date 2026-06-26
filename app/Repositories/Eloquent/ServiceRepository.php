@@ -30,15 +30,15 @@ class ServiceRepository implements ServiceRepositoryInterface
     {
         // Generate otomatis slug dari title (contoh: "Pembuatan Web" -> "pembuatan-web")
         $data['slug'] = Str::slug($data['title']);
-        
+
         return Service::create($data);
     }
 
     public function update(int $id, array $data): bool
     {
         $service = Service::find($id);
-        
-        if (!$service) {
+
+        if (! $service) {
             return false;
         }
 
@@ -53,8 +53,8 @@ class ServiceRepository implements ServiceRepositoryInterface
     public function delete(int $id): bool
     {
         $service = Service::find($id);
-        
-        if (!$service) {
+
+        if (! $service) {
             return false;
         }
 
