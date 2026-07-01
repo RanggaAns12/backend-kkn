@@ -7,7 +7,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 interface WhyChooseUsRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10): LengthAwarePaginator;
+    public function getAllPaginated(int $perPage = 10, ?string $theme = null): LengthAwarePaginator;
 
     public function findById(int $id): ?WhyChooseUs;
 

@@ -14,6 +14,7 @@ class UpdateCompanyGalleryRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'image' => 'nullable',
             'caption' => 'nullable',
             'order' => 'nullable',

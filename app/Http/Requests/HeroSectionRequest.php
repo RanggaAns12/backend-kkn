@@ -18,6 +18,18 @@ class HeroSectionRequest extends FormRequest
     }
 
     /**
+     * Prepare the data for validation.
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'headline' => $this->headline ? strip_tags($this->headline) : null,
+            'headline_highlight' => $this->headline_highlight ? strip_tags($this->headline_highlight) : null,
+            'sub_headline' => $this->sub_headline ? strip_tags($this->sub_headline) : null,
+        ]);
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -25,8 +37,16 @@ class HeroSectionRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'headline' => ['required', 'string', 'max:255'],
+            'headline_highlight' => ['nullable', 'string', 'max:255'],
             'sub_headline' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'button_text' => ['nullable', 'string', 'max:255'],
+            'button_link' => ['nullable', 'string', 'max:255'],
+            'button_secondary_text' => ['nullable', 'string', 'max:255'],
+            'button_secondary_link' => ['nullable', 'string', 'max:255'],
+            'features' => ['nullable', 'array'],
             'is_active' => ['boolean'],
 
             // Validasi Ketat untuk Gambar (Opsional jika video tidak ada)

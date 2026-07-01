@@ -8,7 +8,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class ArticleRepository implements ArticleRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10): LengthAwarePaginator
+    public function getAllPaginated(int $perPage = 10, ?string $theme = null): LengthAwarePaginator
     {
         return Article::query()->with(['category', 'author'])->latest()->paginate($perPage);
     }

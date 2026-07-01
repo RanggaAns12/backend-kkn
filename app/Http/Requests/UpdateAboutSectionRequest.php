@@ -13,6 +13,7 @@ class UpdateAboutSectionRequest extends FormRequest
 
     public function rules(): array
     {
-        return ['title' => 'sometimes|string|max:255', 'content' => 'sometimes|string', 'image' => 'nullable|image|max:2048'];
+        return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi','title' => 'sometimes|string|max:255', 'content' => 'sometimes|string', 'image' => 'nullable|image|max:2048'];
     }
 }

@@ -13,6 +13,7 @@ class StoreAboutSectionRequest extends FormRequest
 
     public function rules(): array
     {
-        return ['title' => 'required|string|max:255', 'content' => 'required|string', 'image' => 'nullable|image|max:2048'];
+        return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi','title' => 'required|string|max:255', 'content' => 'required|string', 'image' => 'nullable|image|max:2048'];
     }
 }

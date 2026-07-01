@@ -14,6 +14,7 @@ class UpdateNavigationMenuRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'name' => 'nullable',
             'url' => 'nullable',
             'parent_id' => 'nullable',

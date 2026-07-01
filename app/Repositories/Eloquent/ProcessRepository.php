@@ -8,7 +8,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class ProcessRepository implements ProcessRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10): LengthAwarePaginator
+    public function getAllPaginated(int $perPage = 10, ?string $theme = null): LengthAwarePaginator
     {
         return Process::query()->latest()->paginate($perPage);
     }

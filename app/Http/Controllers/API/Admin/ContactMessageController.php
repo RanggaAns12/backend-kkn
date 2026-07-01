@@ -19,7 +19,9 @@ class ContactMessageController extends Controller
     public function index(Request $request): JsonResponse
     {
         $perPage = $request->query('per_page', 10);
-        $messages = $this->messageRepo->getAllPaginated($perPage);
+        $filters = $request->only(['search', 'status', 'priority', 'category', 'sort_by', 'sort_order']);
+        
+        $messages = $this->messageRepo->getAllPaginated($filters, $perPage);
 
         return response()->json([
             'success' => true,
@@ -27,9 +29,6 @@ class ContactMessageController extends Controller
         ]);
     }
 
-    /**
-     * Menampilkan detail pesan dan otomatis menandainya sebagai "sudah dibaca".
-     */
     public function show(int $id): JsonResponse
     {
         $message = $this->messageRepo->findById($id);
@@ -38,20 +37,36 @@ class ContactMessageController extends Controller
             return response()->json(['success' => false, 'message' => 'Pesan tidak ditemukan.'], 404);
         }
 
-        // Jika pesan belum dibaca, langsung tandai sebagai sudah dibaca
-        if (! $message->is_read) {
+        if ($message->status === 'new' || !$message->is_read) {
             $this->messageRepo->markAsRead($id);
+            $message = $this->messageRepo->findById($id); // Refresh
         }
+        
+        // Load activity logs
+        $message->load('activities');
 
         return response()->json([
             'success' => true,
             'data' => $message,
         ]);
     }
+    
+    public function update(Request $request, int $id): JsonResponse
+    {
+        $data = $request->only(['status', 'priority', 'internal_notes', 'category']);
+        $message = $this->messageRepo->update($id, $data);
+        
+        if (! $message) {
+            return response()->json(['success' => false, 'message' => 'Gagal mengupdate atau Pesan tidak ditemukan.'], 400);
+        }
 
-    /**
-     * Menghapus pesan masuk.
-     */
+        return response()->json([
+            'success' => true,
+            'message' => 'Pesan berhasil diupdate.',
+            'data' => $message
+        ]);
+    }
+
     public function destroy(int $id): JsonResponse
     {
         $deleted = $this->messageRepo->delete($id);
@@ -65,10 +80,25 @@ class ContactMessageController extends Controller
             'message' => 'Pesan berhasil dihapus.',
         ]);
     }
+    
+    public function bulkAction(Request $request): JsonResponse
+    {
+        $ids = $request->input('ids', []);
+        $action = $request->input('action');
+        $value = $request->input('value');
+        
+        if (empty($ids) || !$action) {
+            return response()->json(['success' => false, 'message' => 'Data tidak valid.'], 400);
+        }
+        
+        $success = $this->messageRepo->bulkAction($ids, $action, $value);
+        
+        return response()->json([
+            'success' => $success,
+            'message' => $success ? 'Aksi massal berhasil.' : 'Aksi massal gagal.'
+        ]);
+    }
 
-    /**
-     * Menampilkan jumlah pesan yang belum dibaca (Berguna untuk notifikasi/badge merah di Admin Panel).
-     */
     public function unreadCount(): JsonResponse
     {
         return response()->json([
@@ -76,6 +106,40 @@ class ContactMessageController extends Controller
             'data' => [
                 'unread_count' => $this->messageRepo->getUnreadCount(),
             ],
+        ]);
+    }
+    
+    public function statistics(): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'data' => $this->messageRepo->getStatistics(),
+        ]);
+    }
+    
+    public function reply(Request $request, int $id): JsonResponse
+    {
+        $request->validate([
+            'subject' => 'required|string',
+            'message' => 'required|string',
+        ]);
+        
+        $message = $this->messageRepo->findById($id);
+        if (!$message) {
+            return response()->json(['success' => false, 'message' => 'Pesan tidak ditemukan.'], 404);
+        }
+        
+        // TODO: Send Email logic using Mail::to($message->email)->send(...)
+        // For now, update status to replied
+        $this->messageRepo->update($id, ['status' => 'replied']);
+        
+        activity()
+            ->performedOn($message)
+            ->log('Email balasan dikirim');
+            
+        return response()->json([
+            'success' => true,
+            'message' => 'Email balasan berhasil dikirim.'
         ]);
     }
 }

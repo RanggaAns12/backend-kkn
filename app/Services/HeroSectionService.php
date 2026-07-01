@@ -8,8 +8,8 @@ class HeroSectionService
 {
     public function __construct(protected HeroSectionRepositoryInterface $repository) {}
 
-    public function getAll($perPage = 10) {
-        return $this->repository->getAllPaginated($perPage);
+    public function getAll($perPage = 10, ?string $theme = null) {
+        return $this->repository->getAll(false, $theme);
     }
 
     public function getById(int $id) {

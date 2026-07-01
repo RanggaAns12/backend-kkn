@@ -8,7 +8,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class CompanyGalleryRepository implements CompanyGalleryRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10): LengthAwarePaginator
+    public function getAllPaginated(int $perPage = 10, ?string $theme = null): LengthAwarePaginator
     {
         return CompanyGallery::query()->latest()->paginate($perPage);
     }

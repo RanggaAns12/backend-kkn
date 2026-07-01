@@ -8,7 +8,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class MediaLibraryRepository implements MediaLibraryRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10): LengthAwarePaginator
+    public function getAllPaginated(int $perPage = 10, ?string $theme = null): LengthAwarePaginator
     {
         return MediaLibrary::query()->latest()->paginate($perPage);
     }

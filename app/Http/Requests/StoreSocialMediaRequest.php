@@ -14,6 +14,7 @@ class StoreSocialMediaRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'platform' => 'nullable',
             'url' => 'nullable',
             'icon' => 'nullable',

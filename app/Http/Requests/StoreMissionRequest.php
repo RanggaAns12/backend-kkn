@@ -14,6 +14,7 @@ class StoreMissionRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'title' => 'nullable',
             'description' => 'nullable',
             'status' => 'nullable',

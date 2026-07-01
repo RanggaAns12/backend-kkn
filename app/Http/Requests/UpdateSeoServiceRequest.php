@@ -14,6 +14,7 @@ class UpdateSeoServiceRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'service_id' => 'nullable',
             'meta_title' => 'nullable',
             'meta_description' => 'nullable',

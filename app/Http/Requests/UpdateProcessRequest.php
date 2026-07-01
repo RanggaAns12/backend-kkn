@@ -14,6 +14,7 @@ class UpdateProcessRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'step' => 'nullable',
             'title' => 'nullable',
             'description' => 'nullable',

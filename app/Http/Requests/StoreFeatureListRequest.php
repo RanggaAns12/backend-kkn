@@ -14,6 +14,7 @@ class StoreFeatureListRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'service_id' => 'nullable',
             'title' => 'nullable',
             'description' => 'nullable',

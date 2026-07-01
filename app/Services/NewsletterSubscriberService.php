@@ -10,7 +10,7 @@ class NewsletterSubscriberService
 
     public function getAll(int $perPage = 10)
     {
-        return $this->repository->getAllPaginated($perPage);
+        return $this->repository->getAllPaginated($perPage, false, $theme);
     }
 
     public function getById(int $id)

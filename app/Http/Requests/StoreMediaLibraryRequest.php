@@ -14,6 +14,7 @@ class StoreMediaLibraryRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'folder_id' => 'nullable',
             'file_name' => 'nullable',
             'file_path' => 'nullable',

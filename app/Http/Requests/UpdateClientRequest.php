@@ -14,6 +14,7 @@ class UpdateClientRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'name' => 'nullable',
             'logo' => 'nullable',
             'website' => 'nullable',

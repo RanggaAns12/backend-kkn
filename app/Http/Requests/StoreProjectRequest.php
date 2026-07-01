@@ -14,6 +14,7 @@ class StoreProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'name' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|unique:projects,slug',
             'category' => 'nullable|string|max:255',
@@ -21,6 +22,10 @@ class StoreProjectRequest extends FormRequest
             'location' => 'nullable|string|max:255',
             'client' => 'nullable|string|max:255',
             'date' => 'nullable|date',
+            'summary' => 'nullable|string',
+            'cta_text' => 'nullable|string|max:255',
+            'cta_link' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer',
             'description' => 'nullable|string',
             'before_image' => 'nullable|string',
             'after_image' => 'nullable|string',

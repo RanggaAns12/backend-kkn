@@ -14,6 +14,7 @@ class StoreArticleRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'category_id' => 'nullable',
             'title' => 'nullable',
             'slug' => 'nullable',

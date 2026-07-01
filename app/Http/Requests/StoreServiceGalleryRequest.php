@@ -14,6 +14,7 @@ class StoreServiceGalleryRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'service_id' => 'nullable',
             'image' => 'nullable',
             'caption' => 'nullable',

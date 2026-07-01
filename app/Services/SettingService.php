@@ -8,8 +8,8 @@ class SettingService
 {
     public function __construct(protected SettingRepositoryInterface $repository) {}
 
-    public function getAll($perPage = 10) {
-        return $this->repository->getAllPaginated($perPage);
+    public function getAll($perPage = 10, ?string $theme = null) {
+        return $this->repository->getAllPaginated($perPage, false, $theme);
     }
 
     public function getById(int $id) {

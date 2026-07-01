@@ -7,7 +7,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 interface ProcessRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10): LengthAwarePaginator;
+    public function getAllPaginated(int $perPage = 10, ?string $theme = null): LengthAwarePaginator;
 
     public function findById(int $id): ?Process;
 

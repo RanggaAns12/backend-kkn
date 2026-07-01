@@ -14,6 +14,7 @@ class UpdateGeneralSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'key' => 'nullable',
             'value' => 'nullable',
             'status' => 'nullable',

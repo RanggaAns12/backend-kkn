@@ -14,6 +14,7 @@ class UpdateFaqRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'question' => 'nullable',
             'answer' => 'nullable',
             'order' => 'nullable',

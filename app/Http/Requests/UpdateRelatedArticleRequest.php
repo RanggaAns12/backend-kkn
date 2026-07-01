@@ -14,6 +14,7 @@ class UpdateRelatedArticleRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'article_id' => 'nullable',
             'related_id' => 'nullable',
             'status' => 'nullable',

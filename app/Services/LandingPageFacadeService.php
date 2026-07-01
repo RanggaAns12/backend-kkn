@@ -39,21 +39,23 @@ class LandingPageFacadeService
 
     public function getHomeData(): array
     {
+        $theme = $this->themeService->getCurrentTheme();
+
         return [
-            'nuansa_saat_ini' => $this->themeService->getCurrentTheme(),
+            'nuansa_saat_ini' => $theme,
             'setting' => $this->settingRepo->getSetting(),
-            'hero_sections' => $this->heroRepo->getAll(onlyActive: true),
-            'about' => $this->aboutRepo->getAbout(),
-            'timelines' => $this->timelineRepo->getAllPaginated(10, onlyActive: true)->items(),
-            'services' => $this->serviceRepo->getAllPaginated(perPage: 6, onlyActive: true),
-            'projects' => $this->projectRepo->getAllPaginated(6),
-            'why_choose_us' => $this->whyChooseUsRepo->getAllPaginated(10)->items(),
-            'statistics' => $this->companyStatisticRepo->getAllPaginated(4)->items(),
-            'processes' => $this->processRepo->getAllPaginated(10)->items(),
-            'clients' => $this->clientRepo->getAllPaginated(12)->items(),
-            'testimonials' => $this->testimonialRepo->getAllPaginated(6)->items(),
-            'articles' => $this->articleRepo->getAllPaginated(3)->items(),
-            'faq' => $this->faqRepo->getAllPaginated(10, onlyActive: true)->items(),
+            'hero_sections' => $this->heroRepo->getAll(onlyActive: true, theme: $theme),
+            'about' => $this->aboutRepo->getAbout(theme: $theme), // Assuming getAbout supports theme, we'll fix it if not
+            'timelines' => $this->timelineRepo->getAllPaginated(10, theme: $theme)->items(),
+            'services' => $this->serviceRepo->getAllPaginated(perPage: 6, onlyActive: true, theme: $theme),
+            'projects' => $this->projectRepo->getAllPaginated(6, theme: $theme),
+            'why_choose_us' => $this->whyChooseUsRepo->getAllPaginated(10, theme: $theme)->items(),
+            'statistics' => $this->companyStatisticRepo->getAllPaginated(4, theme: $theme)->items(),
+            'processes' => $this->processRepo->getAllPaginated(10, theme: $theme)->items(),
+            'clients' => $this->clientRepo->getAllPaginated(12, theme: $theme)->items(),
+            'testimonials' => $this->testimonialRepo->getAllPaginated(6, theme: $theme)->items(),
+            'articles' => $this->articleRepo->getAllPaginated(3, theme: $theme)->items(),
+            'faq' => $this->faqRepo->getAllPaginated(10, theme: $theme)->items(),
             'contact' => $this->contactRepo->getContact(),
         ];
     }

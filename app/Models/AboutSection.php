@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
+
+use App\Traits\HasTheme;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 
-#[Fillable(['title', 'short_description', 'detailed_description', 'image_path'])]
+#[Fillable(['theme', 'title', 'short_description', 'detailed_description', 'image_path'])]
 class AboutSection extends Model
 {
+    use HasTheme;
     use SoftDeletes;
 
     /**

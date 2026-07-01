@@ -14,6 +14,7 @@ class StoreNewsletterSubscriberRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'email' => 'nullable',
             'status' => 'nullable',
         ];

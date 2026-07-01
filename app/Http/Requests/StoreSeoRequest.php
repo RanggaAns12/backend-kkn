@@ -14,6 +14,7 @@ class StoreSeoRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'page' => 'nullable',
             'meta_title' => 'nullable',
             'meta_description' => 'nullable',

@@ -3,8 +3,7 @@
 namespace App\Http\Controllers\API\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StoreHeroSectionRequest;
-use App\Http\Requests\UpdateHeroSectionRequest;
+use App\Http\Requests\HeroSectionRequest;
 use App\Services\HeroSectionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -18,11 +17,11 @@ class HeroSectionController extends Controller
         $perPage = $request->query('per_page', 10);
         return response()->json([
             'success' => true,
-            'data' => $this->service->getAll($perPage),
+            'data' => $this->service->getAll($perPage, $request->query('theme')),
         ]);
     }
 
-    public function store(StoreHeroSectionRequest $request): JsonResponse
+    public function store(HeroSectionRequest $request): JsonResponse
     {
         $item = $this->service->create($request->validated());
         return response()->json([
@@ -41,7 +40,7 @@ class HeroSectionController extends Controller
         return response()->json(['success' => true, 'data' => $item]);
     }
 
-    public function update(UpdateHeroSectionRequest $request, int $id): JsonResponse
+    public function update(HeroSectionRequest $request, int $id): JsonResponse
     {
         $item = $this->service->update($id, $request->validated());
         if (! $item) {

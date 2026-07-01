@@ -14,6 +14,7 @@ class UpdateMediaFolderRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'name' => 'nullable',
             'parent_id' => 'nullable',
             'status' => 'nullable',

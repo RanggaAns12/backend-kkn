@@ -14,6 +14,7 @@ class StoreCompanyStatisticRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'title' => 'nullable',
             'value' => 'nullable',
             'icon' => 'nullable',

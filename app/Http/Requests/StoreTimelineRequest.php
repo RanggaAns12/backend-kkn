@@ -14,6 +14,7 @@ class StoreTimelineRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'year' => 'nullable',
             'title' => 'nullable',
             'description' => 'nullable',

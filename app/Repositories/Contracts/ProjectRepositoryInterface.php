@@ -7,7 +7,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 interface ProjectRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10, bool $onlyPublished = false): LengthAwarePaginator;
+    public function getAllPaginated(int $perPage = 10, bool $onlyPublished = false, ?string $theme = null): LengthAwarePaginator;
 
     public function findById(int $id): ?Project;
 

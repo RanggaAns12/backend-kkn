@@ -60,7 +60,10 @@ Route::middleware('throttle:5,1')->group(function () {
 
 // Endpoint untuk Frontend Nuxt 4
 Route::get('/landing-page', [LandingPageController::class, 'index']); // Mengambil semua data untuk beranda
-Route::post('/contact-message', [PublicMessageController::class, 'store']); // Mengirim pesan dari pengunjung
+
+Route::middleware('throttle:5,1')->group(function () {
+    Route::post('/contact-message', [PublicMessageController::class, 'store']); // Mengirim pesan dari pengunjung
+});
 
 // ==========================================
 // RUTE TERPROTEKSI (Wajib Bawa Token Sanctum)
@@ -134,10 +137,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('projects', ProjectController::class);
 
         // 6. Pesan Masuk dari Pengunjung
-        // PENTING: Rute spesifik 'unread-count' harus berada di ATAS rute dinamis '{id}'
+        Route::post('/messages/bulk-action', [ContactMessageController::class, 'bulkAction']);
+        Route::get('/messages/statistics', [ContactMessageController::class, 'statistics']);
         Route::get('/messages/unread-count', [ContactMessageController::class, 'unreadCount']);
         Route::get('/messages', [ContactMessageController::class, 'index']);
+        Route::post('/messages/{id}/reply', [ContactMessageController::class, 'reply']);
         Route::get('/messages/{id}', [ContactMessageController::class, 'show']);
+        Route::put('/messages/{id}', [ContactMessageController::class, 'update']);
+        Route::patch('/messages/{id}', [ContactMessageController::class, 'update']);
         Route::delete('/messages/{id}', [ContactMessageController::class, 'destroy']);
 
     });

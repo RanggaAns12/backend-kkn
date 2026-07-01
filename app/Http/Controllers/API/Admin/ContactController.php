@@ -18,7 +18,7 @@ class ContactController extends Controller
         $perPage = $request->query('per_page', 10);
         return response()->json([
             'success' => true,
-            'data' => $this->service->getAll($perPage),
+            'data' => $this->service->getAll($perPage, $request->query('theme')),
         ]);
     }
 

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+
+use App\Traits\HasTheme;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -9,14 +11,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
-#[Fillable([
+#[Fillable(['theme', 
     'name',
     'slug',
     'category',
+    'icon_name',
     'thumbnail',
     'location',
     'client',
     'date',
+    'summary',
+    'cta_text',
+    'cta_link',
+    'sort_order',
     'description',
     'before_image',
     'after_image',
@@ -27,6 +34,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 ])]
 class Project extends Model
 {
+    use HasTheme;
     use HasFactory, LogsActivity, SoftDeletes;
 
     public function getActivitylogOptions(): LogOptions

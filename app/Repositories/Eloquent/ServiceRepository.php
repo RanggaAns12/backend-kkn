@@ -9,9 +9,13 @@ use Illuminate\Support\Str;
 
 class ServiceRepository implements ServiceRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10, bool $onlyActive = false): LengthAwarePaginator
+    public function getAllPaginated(int $perPage = 10, bool $onlyActive = false, ?string $theme = null): LengthAwarePaginator
     {
         $query = Service::query();
+
+        if (isset($theme)) {
+            $query->ofTheme($theme);
+        }
 
         if ($onlyActive) {
             $query->where('is_active', true);

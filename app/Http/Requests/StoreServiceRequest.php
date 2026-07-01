@@ -15,6 +15,7 @@ class StoreServiceRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'title' => ['required', 'string', 'max:255'],
             'short_description' => ['required', 'string'],
             'detailed_description' => ['required', 'string'],

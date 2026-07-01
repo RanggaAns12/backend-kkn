@@ -8,7 +8,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class ProjectRepository implements ProjectRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10, bool $onlyPublished = false): LengthAwarePaginator
+    public function getAllPaginated(int $perPage = 10, bool $onlyPublished = false, ?string $theme = null): LengthAwarePaginator
     {
         $query = Project::query()->with('galleries');
 

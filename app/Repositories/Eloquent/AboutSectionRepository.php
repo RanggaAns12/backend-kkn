@@ -10,9 +10,13 @@ class AboutSectionRepository implements AboutSectionRepositoryInterface
 {
     private const CACHE_KEY = 'global_about';
 
-    public function getAbout(): ?AboutSection
+    public function getAbout(?string $theme = null): ?AboutSection
     {
-        return Cache::rememberForever(self::CACHE_KEY, function () {
+        $cacheKey = self::CACHE_KEY . ($theme ? "_{$theme}" : '');
+        return Cache::rememberForever($cacheKey, function () use ($theme) {
+            if ($theme) {
+                return AboutSection::ofTheme($theme)->first();
+            }
             return AboutSection::first();
         });
     }
@@ -26,6 +30,8 @@ class AboutSectionRepository implements AboutSectionRepositoryInterface
             $data
         );
 
+        Cache::forget(self::CACHE_KEY . '_fabrikasi');
+        Cache::forget(self::CACHE_KEY . '_renovasi');
         Cache::forget(self::CACHE_KEY);
 
         return $about;

@@ -14,6 +14,7 @@ class StoreFooterRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'logo' => 'nullable',
             'copyright' => 'nullable',
             'description' => 'nullable',

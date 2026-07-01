@@ -14,6 +14,7 @@ class UpdateServiceRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'title' => ['sometimes', 'required', 'string', 'max:255'],
             'short_description' => ['sometimes', 'required', 'string'],
             'detailed_description' => ['sometimes', 'required', 'string'],

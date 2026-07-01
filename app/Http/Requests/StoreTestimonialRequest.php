@@ -14,6 +14,7 @@ class StoreTestimonialRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'name' => 'nullable',
             'position' => 'nullable',
             'company' => 'nullable',

@@ -7,7 +7,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 interface ServiceRepositoryInterface
 {
-    public function getAllPaginated(int $perPage = 10, bool $onlyActive = false): LengthAwarePaginator;
+    public function getAllPaginated(int $perPage = 10, bool $onlyActive = false, ?string $theme = null): LengthAwarePaginator;
 
     public function findBySlug(string $slug): ?Service;
 

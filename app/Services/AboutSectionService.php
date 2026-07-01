@@ -8,8 +8,8 @@ class AboutSectionService
 {
     public function __construct(protected AboutSectionRepositoryInterface $repository) {}
 
-    public function getAll($perPage = 10) {
-        return $this->repository->getAllPaginated($perPage);
+    public function getAll($perPage = 10, ?string $theme = null) {
+        return $this->repository->getAllPaginated($perPage, false, $theme);
     }
 
     public function getById(int $id) {

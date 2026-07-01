@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
+
+use App\Traits\HasTheme;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 
-#[Fillable(['headline', 'sub_headline', 'image_path', 'video_path', 'is_active'])]
+#[Fillable(['theme', 'headline', 'headline_highlight', 'sub_headline', 'description', 'button_text', 'button_link', 'button_secondary_text', 'button_secondary_link', 'features', 'image_path', 'video_path', 'is_active'])]
 class HeroSection extends Model
 {
+    use HasTheme;
     use SoftDeletes;
 
     /**
@@ -20,6 +23,7 @@ class HeroSection extends Model
     {
         return [
             'is_active' => 'boolean',
+            'features' => 'array',
         ];
     }
 

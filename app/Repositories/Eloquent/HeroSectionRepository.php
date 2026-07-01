@@ -11,16 +11,25 @@ class HeroSectionRepository implements HeroSectionRepositoryInterface
 {
     private const CACHE_KEY_ACTIVE = 'hero_sections_active';
 
-    public function getAll(bool $onlyActive = false): Collection
+    public function getAll(bool $onlyActive = false, ?string $theme = null): Collection
     {
         // Cache khusus untuk data aktif yang sering dipanggil Frontend Nuxt
         if ($onlyActive) {
-            return Cache::rememberForever(self::CACHE_KEY_ACTIVE, function () {
-                return HeroSection::where('is_active', true)->latest()->get();
+            $cacheKey = self::CACHE_KEY_ACTIVE . ($theme ? "_{$theme}" : '');
+            return Cache::rememberForever($cacheKey, function () use ($theme) {
+                $query = HeroSection::where('is_active', true);
+                if ($theme) {
+                    $query->ofTheme($theme);
+                }
+                return $query->latest()->get();
             });
         }
 
-        return HeroSection::latest()->get();
+        $query = HeroSection::query();
+        if ($theme) {
+            $query->ofTheme($theme);
+        }
+        return $query->latest()->get();
     }
 
     public function findById(int $id): ?HeroSection
@@ -31,6 +40,8 @@ class HeroSectionRepository implements HeroSectionRepositoryInterface
     public function create(array $data): HeroSection
     {
         $hero = HeroSection::create($data);
+        Cache::forget(self::CACHE_KEY_ACTIVE . '_fabrikasi');
+        Cache::forget(self::CACHE_KEY_ACTIVE . '_renovasi');
         Cache::forget(self::CACHE_KEY_ACTIVE);
 
         return $hero;
@@ -45,6 +56,8 @@ class HeroSectionRepository implements HeroSectionRepositoryInterface
         }
 
         $updated = $hero->update($data);
+        Cache::forget(self::CACHE_KEY_ACTIVE . '_fabrikasi');
+        Cache::forget(self::CACHE_KEY_ACTIVE . '_renovasi');
         Cache::forget(self::CACHE_KEY_ACTIVE);
 
         return $updated;

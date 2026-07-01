@@ -60,6 +60,12 @@ class HeroSectionController extends Controller
                 'id' => $hero->id,
                 'headline' => $hero->headline,
                 'sub_headline' => $hero->sub_headline,
+                'description' => $hero->description,
+                'button_text' => $hero->button_text,
+                'button_link' => $hero->button_link,
+                'button_secondary_text' => $hero->button_secondary_text,
+                'button_secondary_link' => $hero->button_secondary_link,
+                'features' => $hero->features,
                 // Menggunakan Storage::url() memastikan kompatibilitas baik itu S3 atau lokal
                 'image_url' => $hero->image_path ? Storage::url($hero->image_path) : null,
                 'video_url' => $hero->video_path ? Storage::url($hero->video_path) : null,

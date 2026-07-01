@@ -14,6 +14,7 @@ class StoreCompanyStoryRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'title' => 'nullable',
             'content' => 'nullable',
             'image' => 'nullable',

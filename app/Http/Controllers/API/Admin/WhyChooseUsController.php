@@ -19,7 +19,7 @@ class WhyChooseUsController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $this->service->getAll($perPage),
+            'data' => $this->service->getAll($perPage, $request->query('theme')),
         ]);
     }
 

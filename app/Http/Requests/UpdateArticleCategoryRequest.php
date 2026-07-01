@@ -14,6 +14,7 @@ class UpdateArticleCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'name' => 'nullable',
             'slug' => 'nullable',
             'description' => 'nullable',

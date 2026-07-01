@@ -18,8 +18,10 @@ class StorePublicMessageRequest extends FormRequest
     {
         $this->merge([
             'name' => strip_tags($this->name),
+            'company' => $this->company ? strip_tags($this->company) : null,
+            'phone' => $this->phone ? strip_tags($this->phone) : null,
+            'service_type' => $this->service_type ? strip_tags($this->service_type) : null,
             'subject' => $this->subject ? strip_tags($this->subject) : null,
-            // Hilangkan tag HTML jahat (<script>, <iframe>) dari pesan pengunjung
             'message' => strip_tags($this->message),
         ]);
     }
@@ -27,11 +29,15 @@ class StorePublicMessageRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'theme' => 'nullable|string|in:fabrikasi,renovasi',
             'name' => ['required', 'string', 'max:255'],
-            // Validasi email lebih ketat dengan rfc dan pengecekan record DNS (opsional)
             'email' => ['required', 'email:rfc,dns', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:50'],
+            'company' => ['nullable', 'string', 'max:255'],
+            'service_type' => ['nullable', 'string', 'max:255'],
             'subject' => ['nullable', 'string', 'max:255'],
             'message' => ['required', 'string'],
+            'attachment' => ['nullable', 'file', 'max:10240', 'mimes:pdf,jpg,jpeg,png,zip,dwg,dxf'],
         ];
     }
 }

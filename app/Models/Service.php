@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
+
+use App\Traits\HasTheme;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 
-#[Fillable(['title', 'slug', 'short_description', 'detailed_description', 'icon_or_image_path', 'is_active'])]
+#[Fillable(['theme', 'title', 'slug', 'short_description', 'detailed_description', 'icon_or_image_path', 'image_path', 'icon_name', 'is_active'])]
 class Service extends Model
 {
+    use HasTheme;
     use SoftDeletes;
 
     /**

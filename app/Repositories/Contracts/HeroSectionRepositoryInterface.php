@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 interface HeroSectionRepositoryInterface
 {
-    public function getAll(bool $onlyActive = false): Collection;
+    public function getAll(bool $onlyActive = false, ?string $theme = null): Collection;
 
     public function findById(int $id): ?HeroSection;
 
